@@ -1,0 +1,20 @@
+meta {
+  name: 04 - Crear Venta Error Efectivo Mayor 20
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:8080/api/ventas
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "clienteId": 1,
+    "productoId": 1,
+    "cantidad": 25,
+    "medioPago": "EFECTIVO"
+  }
+}

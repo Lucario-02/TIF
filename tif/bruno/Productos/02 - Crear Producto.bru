@@ -1,0 +1,21 @@
+meta {
+  name: 02 - Crear Producto
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8080/api/productos
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nombre": "Teclado Mecánico RGB",
+    "descripcion": "Switch Blue con iluminación personalizable",
+    "categoria": "PERIFERICOS",
+    "precio": 54999.50,
+    "stock": 25
+  }
+}

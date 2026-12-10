@@ -1,0 +1,20 @@
+meta {
+  name: 02 - Crear Venta (Normal)
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8080/api/ventas
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "clienteId": 1,
+    "productoId": 1,
+    "cantidad": 2,
+    "medioPago": "TRANSFERENCIA"
+  }
+}

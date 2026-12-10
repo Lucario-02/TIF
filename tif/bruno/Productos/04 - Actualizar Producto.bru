@@ -1,0 +1,21 @@
+meta {
+  name: 04 - Actualizar Producto
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8080/api/productos/1
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nombre": "Teclado Mecánico Pro RGB",
+    "descripcion": "Switch Red silencioso",
+    "categoria": "PERIFERICOS",
+    "precio": 59999.00,
+    "stock": 4
+  }
+}

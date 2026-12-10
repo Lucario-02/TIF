@@ -1,0 +1,20 @@
+meta {
+  name: 06 - Actualizar Venta
+  type: http
+  seq: 6
+}
+
+put {
+  url: http://localhost:8080/api/ventas/1
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "clienteId": 1,
+    "productoId": 1,
+    "cantidad": 3,
+    "medioPago": "EFECTIVO"
+  }
+}

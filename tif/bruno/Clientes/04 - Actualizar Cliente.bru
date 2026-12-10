@@ -1,0 +1,21 @@
+meta {
+  name: 04 - Actualizar Cliente
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8080/api/clientes/1
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nombre": "Lucas Ezequiel",
+    "apellido": "González",
+    "dni": "38123456",
+    "email": "lucas.ezequiel@example.com",
+    "telefono": "11-9876-5432"
+  }
+}
