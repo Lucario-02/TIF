@@ -38,6 +38,8 @@ public class ProductoService {
                 .nombre(dto.getNombre().trim())
                 .descripcion(dto.getDescripcion())
                 .categoria(dto.getCategoria().trim().toUpperCase())
+                .marca(dto.getMarca() != null ? dto.getMarca().trim() : null)
+                .imagen(dto.getImagen() != null ? dto.getImagen().trim() : null)
                 .precio(dto.getPrecio())
                 .stock(dto.getStock())
                 .build();
@@ -50,6 +52,8 @@ public class ProductoService {
         producto.setNombre(dto.getNombre().trim());
         producto.setDescripcion(dto.getDescripcion());
         producto.setCategoria(dto.getCategoria().trim().toUpperCase());
+        producto.setMarca(dto.getMarca() != null ? dto.getMarca().trim() : null);
+        producto.setImagen(dto.getImagen() != null ? dto.getImagen().trim() : null);
         producto.setPrecio(dto.getPrecio());
         producto.setStock(dto.getStock());
         return ProductoResponseDTO.fromEntity(productoRepository.save(producto));

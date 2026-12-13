@@ -4,6 +4,8 @@ Aplicación web integral desarrollada con **Spring Boot** (Java 25) y **MySQL**,
 
 ---
 
+# Capa Backend (`tif/`)
+
 ## 1. Arquitectura por Capas y Componentes
 
 El proyecto sigue las mejores prácticas de diseño de software empresarial:
@@ -24,7 +26,7 @@ El proyecto sigue las mejores prácticas de diseño de software empresarial:
    - Contienen la lógica de orquestación, gestión de transacciones (`@Transactional`) y mapeo entre DTOs y entidades.
 
 4. **Model / Entidades (`ar.edu.centro8.daw.tif.model`)**:
-   - `Producto`: Id, nombre, descripcion, categoria, precio, stock.
+   - `Producto`: `id`, `nombre`, `descripcion`, `categoria`, `marca`, `imagen`, `precio`, `stock`.
    - `Cliente`: Id, nombre, apellido, dni, email, telefono.
    - `Venta`: Id, relacion con Cliente, relacion con Producto, cantidad, medioPago, precioUnitario, descuentoAplicado, total, fecha.
 
@@ -179,3 +181,91 @@ bruno/
 Una vez iniciada la aplicación, acceda desde su navegador web a:
 - **Interfaz Web**: [http://localhost:8080](http://localhost:8080)
 - **API Base**: [http://localhost:8080/api](http://localhost:8080/api)
+
+---
+
+# Capa Frontend (`frontend/`) — Tienda Evolve
+
+## 8. Componentes y Lenguajes Utilizados
+
+El frontend de **Evolve** (e-commerce de electrónicos) está construido con las siguientes tecnologías, lenguajes y componentes:
+
+- **Lenguajes y Estilos**:
+  - **HTML5 / JSX**: Estructura semántica de páginas y componentes en React (`src/app/layout.js`, `src/app/**/page.js`).
+  - **CSS3 + Tailwind CSS 4**: Hojas de estilo globales (`src/app/globals.css`) y clases utilitarias para el diseño responsivo en tonos oscuros (`zinc-950`, `zinc-900`, `zinc-800`).
+  - **JavaScript (ES6+)**: Lógica de interfaz, filtrado dinámico, manejo de estado y consumo asíncrono de APIs.
+- **Framework y Librerías**:
+  - **Next.js 16 (App Router)**: Enrutamiento, renderizado de páginas y Route Handlers (`/api/*`) que actúan como proxy y endpoints propios.
+  - **React 19**: Construcción de la interfaz basada en componentes y manejo de estado global con Context API (`src/context/StoreContext.js`).
+  - **Axios (`axios`)**: Cliente HTTP configurado en `src/lib/apiAxios.js` para consumir productos, ventas y clientes del backend Spring Boot.
+  - **Fetch API nativa (`fetch()`)**: Cliente HTTP nativo en `src/lib/apiFetch.js` para autenticación y gestión de consultas de clientes.
+- **Componentes Reutilizables (`frontend/src/components/`)**:
+  - `Navbar.js`: Barra de navegación unificada en español con marca **Evolve**, buscador global, **Productos**, **Contacto**, **Carrito** (visible en todas las secciones), **Iniciar sesión / Registrarse** y botón **Admin** (visible solo para administradores, apunta a `/admin`).
+  - `Footer.js`: Pie de página con iconos de redes sociales placeholder (sin redirección) y leyenda `"Evolve todos los derechos reservados"`.
+  - `ContactModal.js`: Popup activado desde **Contacto** para enviar consultas de clientes hacia la sección **Consultas**.
+  - `AuthModal.js`: Modal de inicio de sesión y registro de usuarios.
+  - `ProductVisual.js`: Ilustraciones SVG por categoría cuando un producto no tiene imagen cargada.
+
+---
+
+## 9. Arquitectura por Capas del Frontend
+
+1. **Capa de Presentación / Páginas (`frontend/src/app/`)**:
+   - **Inicio (`src/app/page.js`)**: Banner de publicidad placeholder y **6 carruseles interactivos** que redirigen al catálogo filtrado por sección (`netbooks`, `celulares`, `consolas`, `perifericos`, `electronicos`, `videojuegos`).
+   - **Catálogo (`src/app/catalogo/page.js`)**: Búsqueda por texto, ordenamiento (*Novedades*, *Precio: menor a mayor*, *Precio: mayor a menor*), tarjetas con espacio para foto (`imagen`), nombre y precio, rango de precios dinámico (ajustado automáticamente al precio máximo de los productos cargados) y **filtro dinámico de marcas/plataformas** según la categoría seleccionada.
+   - **Carrito (`src/app/carrito/page.js`)**: Control de cantidades, cálculo de descuento por volumen (10% en 10+ unidades), selector de medio de pago (validando el límite de 20 unidades en `EFECTIVO`) y confirmación de compra.
+   - **Administración (`/admin` en `src/app/admin/page.js`)**: Panel exclusivo para administradores dividido en **2 secciones**:
+     1. **Ventas y Consultas**: Vista en dos columnas (**Registro de Ventas** y **Consultas de Clientes**) con indicadores de estado (**Verde** = Concretada, **Amarillo** = Pendiente, **Rojo** = Cancelada) y cambio de estado de consultas.
+     2. **Administración de Productos**: Catálogo moderable para crear (`+ Nuevo Producto` con URL o subida de imagen), editar atributos (`nombre`, `categoria`, `marca`, `precio`, `stock`, `descripcion`, `imagen`) y eliminar productos existentes (`POST`, `PUT`, `DELETE` hacia `/api/productos`).
+
+2. **Capa de Estado Global (`frontend/src/context/StoreContext.js`)**:
+   - Administra la sesión de usuario/administrador, el carrito de compras, productos/ventas locales y notificaciones toast persistiendo en `localStorage`.
+
+3. **Capa de Consumo de APIs (`frontend/src/lib/` y `frontend/src/app/api/`)**:
+   - **Axios (`src/lib/apiAxios.js`)**: Consume `/api/backend/productos`, `/api/backend/ventas` y `/api/backend/clientes` a través del proxy Next.js (`src/app/api/backend/[...path]/route.js` -> `http://localhost:8080/api`). Si el backend no está encendido, utiliza `src/lib/catalogData.js` y `localStorage` como respaldo.
+   - **Fetch nativo (`src/lib/apiFetch.js`)**: Consume `/api/consultas` (`GET`, `POST`, `PATCH` en `src/app/api/consultas/route.js`) y `/api/auth` (`POST` en `src/app/api/auth/route.js`).
+
+---
+
+## 10. Credenciales de Administrador y Cómo Modificarlas
+
+### Credenciales por defecto
+- **Usuario:** `admin`
+- **Contraseña:** `root`
+
+### Cómo modificar las credenciales del administrador
+1. **Mediante variables de entorno (recomendado)** creando `frontend/.env.local`:
+   ```env
+   ADMIN_USERNAME=nuevo_admin
+   ADMIN_PASSWORD=nueva_clave_segura
+   ADMIN_CREATION_KEY=CLAVE_SECRETA_ADMIN
+   ```
+2. **Directamente en el código**: editando `DEFAULT_ADMIN_USER` y `DEFAULT_ADMIN_PASSWORD` en `frontend/src/app/api/auth/route.js`.
+
+### Cómo crear un nuevo Administrador
+El endpoint `POST /api/auth` permite registrar nuevos administradores enviando `action: "register"` junto con `createAdminKey` (por defecto `EVOLVE-ADMIN-2026` o el valor de `ADMIN_CREATION_KEY`):
+
+```json
+{
+  "action": "register",
+  "username": "admin2",
+  "password": "mi_password",
+  "nombre": "Segundo Administrador",
+  "email": "admin2@evolve.com",
+  "createAdminKey": "EVOLVE-ADMIN-2026"
+}
+```
+
+También se pueden agregar administradores iniciales en el `Map` `registeredUsers` dentro de `frontend/src/app/api/auth/route.js`.
+
+---
+
+## 11. Ejecución del Frontend
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Una vez iniciado, accedé desde el navegador a [http://localhost:3000](http://localhost:3000).

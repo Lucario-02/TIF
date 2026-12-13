@@ -34,6 +34,11 @@ public class ProductoRequestDTO {
     @Size(max = 60, message = "La categoria no puede superar los 60 caracteres.")
     private String categoria;
 
+    @Size(max = 60, message = "La marca no puede superar los 60 caracteres.")
+    private String marca;
+
+    private String imagen;
+
     @NotNull(message = "El precio es obligatorio.")
     @DecimalMin(value = "0.01", message = "El precio debe ser mayor a 0.")
     private BigDecimal precio;

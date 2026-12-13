@@ -24,6 +24,8 @@ public class ProductoResponseDTO {
     private String nombre;
     private String descripcion;
     private String categoria;
+    private String marca;
+    private String imagen;
     private BigDecimal precio;
     private Integer stock;
     private String estadoStock;
@@ -34,6 +36,8 @@ public class ProductoResponseDTO {
                 .nombre(producto.getNombre())
                 .descripcion(producto.getDescripcion())
                 .categoria(producto.getCategoria())
+                .marca(producto.getMarca())
+                .imagen(producto.getImagen())
                 .precio(producto.getPrecio())
                 .stock(producto.getStock())
                 .estadoStock(calcularEstadoStock(producto.getStock()))
