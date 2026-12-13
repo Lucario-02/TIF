@@ -8,8 +8,6 @@ Aplicación web integral desarrollada con **Spring Boot** (Java 25) y **MySQL**,
 
 ## 1. Arquitectura por Capas y Componentes
 
-El proyecto sigue las mejores prácticas de diseño de software empresarial:
-
 1. **Controller (`ar.edu.centro8.daw.tif.controller`)**:
    - `ProductoController`: Expone endpoints `/api/productos`.
    - `ClienteController`: Expone endpoints `/api/clientes`.
